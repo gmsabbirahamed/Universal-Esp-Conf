@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="/style.css">
+    <title>Device Configuration</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Device Configuration</h1>
+            <div class="device-info">
+                <span class="badge online">Configuration Mode</span>
+            </div>
+        </header>
+
+        <div class="card">
+            <h2>📊 System Status</h2>
+            <div class="status-grid">
+                <div class="status-item">
+                    <span class="label">Uptime:</span>
+                    <span id="uptime">0s</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Free Memory:</span>
+                    <span id="freeHeap">0 KB</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔧 Device Settings</h2>
+            <form id="configForm">
+                <div class="config-group">
+                    <label for="deviceName">Device Name:</label>
+                    <input type="text" id="deviceName" name="deviceName" placeholder="Enter device name">
+                </div>
+
+                <div class="config-group">
+                    <label for="deviceId">Device ID:</label>
+                    <input type="text" id="deviceId" name="deviceId" placeholder="Enter device ID">
+                </div>
+
+                <div class="config-group">
+                    <label for="var1">Variable 1:</label>
+                    <input type="text" id="var1" name="var1" placeholder="Enter value 1">
+                </div>
+
+                <div class="config-group">
+                    <label for="var2">Variable 2:</label>
+                    <input type="text" id="var2" name="var2" placeholder="Enter value 2">
+                </div>
+
+                <div class="config-group">
+                    <label for="var3">Variable 3:</label>
+                    <input type="text" id="var3" name="var3" placeholder="Enter value 3">
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="primary">💾 Save Settings</button>
+                    <!-- <button type="button" onclick="resetConfig()" class="warning">↺ Reset Defaults</button> -->
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>📦 Firmware Update</h2>
+            <div class="upload-area" onclick="document.getElementById('firmwareFile').click()">
+                <input type="file" id="firmwareFile" accept=".bin" style="display: none;">
+                <span class="upload-icon">📤</span>
+                <span>Click to select firmware file</span>
+                <span class="file-name" id="fileName"></span>
+            </div>
+            <button onclick="uploadFirmware()" class="primary" style="width: 100%; margin-top: 15px;">Update Firmware</button>
+            <div id="progress" class="progress-bar" style="display: none;">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔌 Device Control</h2>
+            <div class="button-group">
+                <button onclick="restartDevice()" class="warning">🔄 Restart Device</button>
+                <button onclick="exitConfig()" class="danger">⏏️ Exit Config Mode</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Simple ConfigPortal v1.0</p>
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
